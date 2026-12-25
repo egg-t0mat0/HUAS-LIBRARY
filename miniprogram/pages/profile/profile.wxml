@@ -1,0 +1,66 @@
+<view class="page page-with-nav">
+  <view class="sub-hero profile-hero">
+    <view class="sub-kicker">MY SPACE</view>
+    <view class="profile-head">
+      <view class="profile-avatar">{{avatar}}</view>
+      <view class="profile-name-wrap">
+        <view class="profile-name">{{p ? p.name : user.name}}</view>
+        <view class="profile-sid">{{p ? p.username : user.username}} · 学生</view>
+      </view>
+      <view class="profile-credit" bindtap="go" data-url="/pages/credit/credit">
+        <b>{{p ? p.creditScore : user.creditScore}}</b>
+        <text>信用分</text>
+      </view>
+    </view>
+    <view class="profile-credit-note">{{p && p.eligible ? '信用正常，可以预约热门时段' : '信用低于门槛，暂不能预约热门时段'}} · 点击分数查看信用记录</view>
+  </view>
+
+  <view class="page-body">
+    <view wx:if="{{loading && !p}}" class="empty-state"><text class="empty-icon">◌</text><text>正在读取个人信息…</text></view>
+    <block wx:if="{{p}}">
+      <view class="profile-stats">
+        <view class="profile-stat"><b>{{p.totalReservations}}</b><text>预约总数</text></view>
+        <view class="profile-stat"><b>{{p.completedSessions}}</b><text>已完成使用</text></view>
+        <view class="profile-stat"><b>{{usageText}}</b><text>累计在座</text></view>
+        <view class="profile-stat"><b>{{p.noShowCount}}</b><text>爽约次数</text></view>
+      </view>
+
+      <view class="profile-menu">
+        <view class="profile-menu-item" bindtap="go" data-url="/pages/reservations/reservations">
+          <view class="profile-menu-icon">◷</view>
+          <view class="profile-menu-main"><b>我的预约</b><span>{{p.activeReservations > 0 ? '有 ' + p.activeReservations + ' 个进行中的预约' : '查看全部预约记录'}}</span></view>
+          <text class="profile-menu-arrow">›</text>
+        </view>
+        <view class="profile-menu-item" bindtap="go" data-url="/pages/messages/messages">
+          <view class="profile-menu-icon">✉</view>
+          <view class="profile-menu-main"><b>消息中心</b><span>{{p.unreadCount > 0 ? '有 ' + p.unreadCount + ' 条未读消息' : '签到提醒、审核结果都在这里'}}</span></view>
+          <view class="profile-unread" wx:if="{{p.unreadCount > 0}}">{{p.unreadCount}}</view>
+          <text class="profile-menu-arrow">›</text>
+        </view>
+        <view class="profile-menu-item" bindtap="go" data-url="/pages/credit/credit">
+          <view class="profile-menu-icon">⚖</view>
+          <view class="profile-menu-main"><b>我的信用与申诉</b><span>{{p.pendingAppeals > 0 ? '有 ' + p.pendingAppeals + ' 条申诉待审核' : '查看信用分、明细和申诉记录'}}</span></view>
+          <text class="profile-menu-arrow">›</text>
+        </view>
+      </view>
+
+      <view class="info-card profile-switch">
+        <view class="info-title">切换演示账号</view>
+        <view class="profile-switch-hint">本地课程演示快捷切换：会直接退出当前学生并调用同一登录接口。正式流程请在登录页输入学号密码。</view>
+        <view class="account-row">
+          <view class="account-avatar">别</view>
+          <view class="account-main"><b>别海月</b><span>202514060320 · 主演示</span></view>
+          <button class="btn btn-ghost account-btn" disabled="{{switching || user.username === '202514060320'}}" bindtap="switchAccount" data-username="202514060320">{{user.username === '202514060320' ? '当前账号' : '切换'}}</button>
+        </view>
+        <view class="account-row">
+          <view class="account-avatar low">王</view>
+          <view class="account-main"><b>王同学</b><span>202514060322 · 信用受限演示</span></view>
+          <button class="btn btn-ghost account-btn" disabled="{{switching || user.username === '202514060322'}}" bindtap="switchAccount" data-username="202514060322">{{user.username === '202514060322' ? '当前账号' : '切换'}}</button>
+        </view>
+      </view>
+
+      <button class="btn btn-ghost profile-logout" bindtap="logout">退出登录</button>
+    </block>
+  </view>
+  <bottom-nav active="profile"></bottom-nav>
+</view>

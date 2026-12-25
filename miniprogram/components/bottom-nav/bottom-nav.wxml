@@ -1,0 +1,7 @@
+<view class="nav-shell">
+  <view wx:for="{{tabs}}" wx:key="key" class="nav-tab {{active === item.key ? 'active' : ''}}" data-tab="{{item}}" bindtap="go">
+    <text class="nav-glyph">{{item.icon}}</text>
+    <text class="nav-label">{{item.label}}</text>
+    <text wx:if="{{item.key === 'messages' && unreadCount > 0}}" class="nav-badge">{{unreadCount > 99 ? '99+' : unreadCount}}</text>
+  </view>
+</view>

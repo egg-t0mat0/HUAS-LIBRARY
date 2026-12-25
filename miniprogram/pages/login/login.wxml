@@ -1,0 +1,49 @@
+<view class="login-page">
+  <view class="login-hero">
+    <view class="hero-orbit orbit-one"></view>
+    <view class="hero-orbit orbit-two"></view>
+    <view class="hero-kicker">SEAT STEWARD · 2026</view>
+    <view class="hero-title">找到座位，\n真正在座。</view>
+    <view class="hero-desc">学校图书馆座位预约与信用管理\n学生端 · 本地演示</view>
+    <view class="hero-chips">
+      <view class="hero-chip">320 个座位</view>
+      <view class="hero-chip">扫码签到</view>
+      <view class="hero-chip">暂离自动释放</view>
+    </view>
+    <view class="hero-seat">座</view>
+  </view>
+
+  <view class="login-sheet">
+    <view class="sheet-handle"></view>
+    <view class="login-heading">欢迎回来</view>
+    <view class="login-sub">使用学校统一身份认证（本地模拟）登录</view>
+
+    <view class="field-label">学号 / 模拟认证账号</view>
+    <view class="input-wrap">
+      <text class="input-prefix">学</text>
+      <input class="form-input with-prefix" value="{{username}}" placeholder="请输入学号" bindinput="onUsername" maxlength="32" />
+    </view>
+    <view class="field-label">密码</view>
+    <view class="input-wrap">
+      <text class="input-prefix">锁</text>
+      <input class="form-input with-prefix" value="{{password}}" password="{{!showPwd}}" placeholder="请输入密码" bindinput="onPassword" maxlength="64" />
+      <text class="input-tail" bindtap="togglePwd">{{showPwd ? '隐藏' : '显示'}}</text>
+    </view>
+
+    <button class="btn btn-primary btn-block" loading="{{loading}}" disabled="{{loading}}" bindtap="submit">{{loading ? '正在认证…' : '登录并去找座'}}</button>
+    <view class="secure-note">密码只提交给本地模拟认证端；连续 3 次输错会锁定 5 分钟。</view>
+
+    <view class="demo-panel">
+      <view class="demo-title">演示账号 <text>快速填入</text></view>
+      <view class="quick-row">
+        <view class="quick-account" data-user="202514060320" bindtap="quick">
+          <view class="quick-name">别海月</view><view class="quick-id">202514060320 · 100 分</view>
+        </view>
+        <view class="quick-account low" data-user="202514060322" bindtap="quick">
+          <view class="quick-name">王同学</view><view class="quick-id">202514060322 · 55 分</view>
+        </view>
+      </view>
+      <view class="demo-password">统一密码：Student@123</view>
+    </view>
+  </view>
+</view>

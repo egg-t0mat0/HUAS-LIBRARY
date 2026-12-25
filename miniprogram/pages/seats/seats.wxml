@@ -1,0 +1,76 @@
+<view class="page page-with-nav">
+  <view class="home-hero">
+    <view class="hero-orb"></view>
+    <view class="home-kicker">SEAT STEWARD · STUDENT</view>
+    <view class="home-greeting">你好，{{user.name}}</view>
+    <view class="home-sub">今天也给认真学习的自己找一个位置。</view>
+    <view class="home-meta"><text class="live-dot"></text><text>{{todayLabel}} · 开放 {{openingStart}}–{{openingEnd}}</text></view>
+  </view>
+
+  <view class="page-body">
+    <view wx:if="{{announcements.length}}" class="notice-card">
+      <view class="notice-head"><text class="notice-badge">公告</text><text class="notice-head-text">来自图书馆管理员</text></view>
+      <view wx:for="{{announcements}}" wx:key="id" class="notice-item">
+        <view class="notice-title">{{item.title}}</view>
+        <view class="notice-content">{{item.content}}</view>
+      </view>
+    </view>
+    <view wx:if="{{offlineCount > 0}}" class="offline-banner" bindtap="goReservations">
+      <text class="offline-icon">⇅</text>
+      <view class="offline-text"><b>有 {{offlineCount}} 条离线扫码待补交</b><text>点这里去“我的预约”自动同步</text></view>
+      <text class="chevron">›</text>
+    </view>
+
+    <view class="card booking-card">
+      <view class="card-kicker">SELECT A SEAT</view>
+      <view class="card-title">选择时段</view>
+      <view class="date-line">{{todayLabel}} · 只能预约当天</view>
+      <view wx:if="{{!noSlots}}" class="time-row">
+        <picker class="time-picker" mode="selector" range="{{startOptions}}" value="{{startIndex}}" bindchange="onStartChange">
+          <view class="time-box"><text class="time-label">开始</text><text class="time-value">{{startValue}}</text><text class="time-caret">▾</text></view>
+        </picker>
+        <text class="time-dash">→</text>
+        <picker class="time-picker" mode="selector" range="{{endOptions}}" value="{{endIndex}}" bindchange="onEndChange">
+          <view class="time-box"><text class="time-label">结束</text><text class="time-value">{{endValue}}</text><text class="time-caret">▾</text></view>
+        </picker>
+      </view>
+      <view wx:if="{{noSlots}}" class="no-slots">今天的可预约时段已结束（开放时间 {{openingStart}}–{{openingEnd}}，只可预约当天），请明天再来。</view>
+      <view wx:else class="time-note">单次 30 分钟–4 小时 · 固定 30 分钟粒度 · 显示所选时段可预约的座位</view>
+    </view>
+
+    <view wx:if="{{!noSlots}}">
+      <view class="filter-row">
+        <view class="floor-tabs">
+          <view wx:for="{{floors}}" wx:key="*this" class="floor-tab {{selectedFloor === item ? 'active' : ''}}" data-floor="{{item}}" bindtap="selectFloor">{{item}}F</view>
+        </view>
+        <view class="type-chips">
+          <view wx:for="{{types}}" wx:key="*this" class="type-chip {{selectedType === item ? 'active' : ''}}" data-type="{{item}}" bindtap="selectType">{{item}}</view>
+        </view>
+      </view>
+
+      <view class="seat-head">
+        <view><text class="seat-count">这一时段可预约 </text><text class="seat-count-num">{{availableCount}}</text><text class="seat-count"> 个</text></view>
+        <view class="only-toggle {{onlyAvailable ? 'active' : ''}}" bindtap="toggleOnlyFree"><text class="toggle-dot"></text><text>只看可预约</text></view>
+      </view>
+
+      <view wx:if="{{loading && !seats.length}}" class="empty-state"><text class="empty-icon">◌</text><text>正在查找空座位…</text></view>
+      <view wx:elif="{{!seats.length}}" class="empty-state"><text class="empty-icon">▦</text><text>这个时段没有符合条件的座位，换一个时段或类型试试。</text></view>
+
+      <view wx:for="{{seats}}" wx:key="id" class="seat-card {{item.bookable ? '' : 'dim'}}" data-id="{{item.id}}" bindtap="book">
+        <view class="seat-symbol">{{item.symbol}}</view>
+        <view class="seat-main">
+          <view class="seat-code-row"><text class="seat-code">{{item.seatCode}}</text><text class="seat-type">{{item.seatType}}</text></view>
+          <view class="seat-location">{{item.areaName}} · {{item.floor}}F</view>
+        </view>
+        <view class="seat-side">
+          <view class="seat-status status-{{item.statusClass}}">{{item.statusLabel}}</view>
+          <view class="seat-book {{item.bookable ? 'ok' : 'disabled'}}">{{bookingId === item.id ? '预约中…' : (item.bookable ? '预约 ›' : '不可预约')}}</view>
+        </view>
+      </view>
+
+      <button wx:if="{{seats.length < filteredCount}}" class="btn btn-ghost btn-more" bindtap="showMore">再显示 30 个座位（还有 {{filteredCount - seats.length}} 个）</button>
+      <view wx:if="{{filteredCount > 0}}" class="list-foot">共找到 {{filteredCount}} 个 · 点击座位直接预约</view>
+    </view>
+  </view>
+  <bottom-nav active="seats"></bottom-nav>
+</view>

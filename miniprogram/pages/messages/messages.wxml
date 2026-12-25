@@ -1,0 +1,38 @@
+<view class="page page-with-nav">
+  <view class="sub-hero messages-hero">
+    <view class="sub-kicker">MESSAGE CENTER</view>
+    <view class="sub-title">消息中心</view>
+    <view class="sub-sub">签到提醒、管理员处理结果和信用变化都在这里</view>
+    <view class="msg-hero-row">
+      <view class="msg-unread-big"><text>{{unreadCount}}</text><small>条未读</small></view>
+      <button class="btn msg-readall" disabled="{{markingAll || !unreadCount}}" bindtap="readAll">{{markingAll ? '处理中…' : '全部已读'}}</button>
+    </view>
+  </view>
+  <view class="page-body">
+    <view class="res-tabs">
+      <view class="res-tab {{tab === 'all' ? 'active' : ''}}" data-tab="all" bindtap="setTab">全部 {{all.length}}</view>
+      <view class="res-tab {{tab === 'unread' ? 'active' : ''}}" data-tab="unread" bindtap="setTab">未读 {{unreadCount}}</view>
+    </view>
+    <view wx:if="{{loading && !all.length}}" class="empty-state"><text class="empty-icon">◌</text><text>正在加载消息…</text></view>
+    <view wx:elif="{{!shown.length}}" class="empty-state">
+      <text class="empty-icon">✉</text>
+      <text>{{tab === 'unread' ? '没有未读消息，全部看完啦。' : '暂时没有消息。预约成功、签到、管理员处理结果会显示在这里。'}}</text>
+    </view>
+    <view wx:for="{{shown}}" wx:key="id" class="msg-card {{item.read ? '' : 'unread'}}" data-id="{{item.id}}" bindtap="markOne">
+      <view class="msg-icon type-{{item.tone ? item.tone : 'default'}}">{{item.typeIcon}}</view>
+      <view class="msg-main">
+        <view class="msg-title-row">
+          <text class="msg-type">{{item.typeLabel}}</text>
+          <text wx:if="{{!item.read}}" class="msg-unread-dot">未读</text>
+        </view>
+        <view class="msg-title">{{item.title}}</view>
+        <view class="msg-content">{{item.content}}</view>
+        <view class="msg-foot">
+          <text>{{item.timeText}}</text>
+          <button wx:if="{{item.reservationId}}" class="msg-link" data-id="{{item.id}}" data-reservation="{{item.reservationId}}" catchtap="goReservation">查看预约 ›</button>
+        </view>
+      </view>
+    </view>
+  </view>
+  <bottom-nav id="nav" active="messages"></bottom-nav>
+</view>

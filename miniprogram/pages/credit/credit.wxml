@@ -1,0 +1,62 @@
+<view class="page page-with-nav">
+  <view class="sub-hero credit-hero">
+    <view class="sub-kicker">CREDIT & APPEAL</view>
+    <view class="sub-title">我的信用分</view>
+    <view class="credit-hero-row">
+      <view class="credit-big"><text>{{score}}</text><small>当前信用分 / 满分 100</small></view>
+      <view class="credit-rule"><text>{{eligible ? '状态正常' : '热门时段受限'}}</text><small>{{eligible ? '可预约热门时段' : '低于 ' + threshold + ' 分，不能预约热门时段'}}</small></view>
+    </view>
+    <view class="credit-progress"><view class="credit-progress-fill" style="width: {{score}}%;"></view><view class="credit-threshold-mark" style="left: {{threshold}}%;"></view></view>
+    <view class="credit-legend"><text>本月信用门槛 {{threshold}} 分</text><text>初始 100 分 · 爽约扣 5 分 · 每月 1 日恢复 5 分</text></view>
+  </view>
+
+  <view class="page-body">
+    <view class="credit-appeal-note">
+      <text class="credit-appeal-icon">⚖</text>
+      <view><b>对扣分有异议？可以申诉。</b><text>在下方扣分记录点“申诉”，每条记录只能申诉一次，由管理员指定的审核人员人工审核；通过后返还该条扣分分值。</text></view>
+    </view>
+
+    <view wx:if="{{selectedRecord}}" class="info-card appeal-form">
+      <view class="info-title">申诉这条扣分</view>
+      <view class="appeal-target"><text class="appeal-delta">{{selectedRecord.delta}} 分</text><text>{{selectedRecord.reason}}</text></view>
+      <textarea class="review-input" placeholder="请写明申请复核的理由，例如：当时已实际到座、因设备/网络问题未能签到等" maxlength="1000" value="{{appealReason}}" bindinput="onAppealReason"></textarea>
+      <button class="btn btn-primary btn-block" disabled="{{submitting}}" bindtap="submitAppeal">{{submitting ? '提交中…' : '提交申诉（人工审核）'}}</button>
+      <button class="btn btn-ghost btn-block" disabled="{{submitting}}" bindtap="cancelAppeal">先不申诉</button>
+    </view>
+
+    <view class="info-card">
+      <view class="info-title">近 30 天信用记录 <text class="credit-count">{{totalElements}} 条</text></view>
+      <view wx:if="{{loading && !records.length}}" class="empty-state"><text class="empty-icon">◌</text><text>正在读取信用记录…</text></view>
+      <view wx:elif="{{!records.length}}" class="credit-empty">近 30 天没有加减分记录，继续保持～</view>
+      <view wx:for="{{records}}" wx:key="id" class="credit-row">
+        <view class="credit-delta-box {{item.delta < 0 ? 'minus' : 'plus'}}">{{item.deltaText}}</view>
+        <view class="credit-row-main">
+          <view class="credit-row-title">{{item.reason}}</view>
+          <view class="credit-row-time">{{item.timeText}}<text wx:if="{{item.seatCode}}"> · {{item.seatCode}}</text> · 变更后 {{item.balanceAfter}} 分</view>
+          <view wx:if="{{item.appeal}}" class="appeal-result-line">
+            <text class="appeal-state {{item.appeal.status === 'APPROVED' ? 'ok' : item.appeal.status === 'PENDING' ? 'pending' : 'rejected'}}">申诉{{item.appealStatusText}}</text>
+            <text wx:if="{{item.appeal.restoredPoints > 0}}">已返还 {{item.appeal.restoredPoints}} 分</text>
+            <text wx:if="{{item.appeal.adminNote}}">审核备注：{{item.appeal.adminNote}}</text>
+          </view>
+          <button wx:if="{{item.canAppeal}}" class="btn btn-ghost appeal-btn" data-id="{{item.id}}" bindtap="selectRecord">申诉这条扣分</button>
+        </view>
+      </view>
+      <view wx:if="{{totalPages > 1}}" class="pager">
+        <button class="btn btn-ghost btn-small" disabled="{{page <= 0}}" bindtap="prevPage">上一页</button>
+        <text>第 {{page + 1}} / {{totalPages}} 页</text>
+        <button class="btn btn-ghost btn-small" disabled="{{page + 1 >= totalPages}}" bindtap="nextPage">下一页</button>
+      </view>
+    </view>
+
+    <view wx:if="{{appealList.length}}" class="info-card">
+      <view class="info-title">我的申诉记录</view>
+      <view wx:for="{{appealList}}" wx:key="id" class="my-appeal">
+        <view class="my-appeal-top"><b>{{item.originalReason}}</b><text class="appeal-state {{item.status === 'APPROVED' ? 'ok' : item.status === 'PENDING' ? 'pending' : 'rejected'}}">{{item.statusText}}</text></view>
+        <view class="my-appeal-reason">申诉理由：{{item.reason}}</view>
+        <view class="my-appeal-time">提交于 {{item.createdText}}<text wx:if="{{item.status !== 'PENDING'}}"> · 审核于 {{item.resolvedText}} · 返还 {{item.restoredPoints}} 分</text></view>
+        <view wx:if="{{item.adminNote}}" class="my-appeal-note">管理员备注：{{item.adminNote}}</view>
+      </view>
+    </view>
+  </view>
+  <bottom-nav active="credit"></bottom-nav>
+</view>

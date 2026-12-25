@@ -1,0 +1,92 @@
+<view class="page detail-page">
+  <view wx:if="{{loading}}" class="empty-state"><text class="empty-icon">◌</text><text>正在加载预约详情…</text></view>
+
+  <block wx:elif="{{r}}">
+    <view class="detail-hero detail-{{r.statusClass}}">
+      <view class="detail-kicker">RESERVATION · #{{r.id}}</view>
+      <view class="detail-top">
+        <view>
+          <view class="detail-seat">{{r.seatCode}}</view>
+          <view class="detail-loc">{{r.areaName}} · {{r.floor}}F · {{r.seatType}}</view>
+        </view>
+        <view class="detail-badge">{{r.statusText}}</view>
+      </view>
+      <view class="detail-time">{{r.timeText}}</view>
+      <view class="detail-date">{{r.rangeText}}</view>
+      <view class="detail-tip">{{r.statusTip}}</view>
+    </view>
+
+    <view class="page-body">
+      <view wx:if="{{localQueued > 0}}" class="offline-banner" bindtap="syncPending">
+        <text class="offline-icon">⇅</text>
+        <view class="offline-text"><b>{{localQueued}} 条离线扫码待补交</b><text>已保存扫码时间，点击立即补交</text></view>
+        <text class="chevron">›</text>
+      </view>
+
+      <view wx:if="{{r.status === 'PENDING_CHECKIN' || r.status === 'IN_USE' || r.status === 'TEMPORARY_LEAVE'}}" class="action-card">
+        <view wx:if="{{r.status === 'PENDING_CHECKIN'}}">
+          <view class="action-title">到座签到</view>
+          <view class="action-help">签到窗口：{{r.checkinWindowText}}（开始后 {{r.checkinWindowMinutes}} 分钟内，含两端）。扫描座位桌上的二维码，系统会比对座位编号与预约。</view>
+          <button class="btn btn-primary btn-block" disabled="{{!r.canCheckin || busy}}" bindtap="onScanCode">{{r.canCheckin ? '扫码签到' : (r.canCancel ? '还没到签到时间' : '签到窗口已结束')}}</button>
+          <button wx:if="{{r.canCheckin}}" class="btn btn-text btn-block" disabled="{{busy}}" bindtap="onDemoScan">演示：模拟扫描本座位二维码</button>
+          <button wx:if="{{r.canCancel}}" class="btn btn-ghost btn-block" disabled="{{busy}}" bindtap="onCancel">开始前取消预约（不扣分）</button>
+          <view wx:if="{{!r.canCheckin && !r.canCancel}}" class="action-warn">已超过签到时间，系统会自动取消并释放座位。</view>
+        </view>
+
+        <view wx:elif="{{r.status === 'IN_USE'}}">
+          <view class="action-title">正在使用</view>
+          <view class="action-help">需要离开一会儿？点“暂时离开”可保留 {{r.tempLeaveMinutes}} 分钟；不再使用时请点“结束使用”立即释放座位（不扣分）。</view>
+          <button class="btn btn-gold btn-block" disabled="{{busy || r.tempLeaveCount >= r.maxTempLeaveCount}}" bindtap="onLeave">{{r.tempLeaveCount >= r.maxTempLeaveCount ? '暂离次数已用完' : '暂时离开（剩余 ' + r.tempRemaining + ' 次）'}}</button>
+          <button class="btn btn-primary btn-block" disabled="{{busy}}" bindtap="onEnd">结束使用并释放座位</button>
+        </view>
+
+        <view wx:elif="{{r.status === 'TEMPORARY_LEAVE'}}">
+          <view class="action-title">暂时离开中</view>
+          <view class="action-help">请于 <b>{{r.leaveDeadlineText}}</b> 前返回并点“一键恢复”。超时将自动释放座位，不扣信用分。</view>
+          <button class="btn btn-primary btn-block" disabled="{{busy || !r.canReturn}}" bindtap="onReturn">{{r.canReturn ? '一键恢复使用' : '暂离已超时，等待自动释放'}}</button>
+          <button class="btn btn-ghost btn-block" disabled="{{busy}}" bindtap="onEnd">结束使用（不再返回）</button>
+        </view>
+      </view>
+
+      <view class="info-card">
+        <view class="info-title">预约信息</view>
+        <view class="info-row"><text class="info-label">预约时段</text><text class="info-value">{{r.rangeText}}</text></view>
+        <view class="info-row"><text class="info-label">签到截止</text><text class="info-value">{{r.checkinDueText}}</text></view>
+        <view class="info-row"><text class="info-label">签到时间</text><text class="info-value">{{r.checkinText}}</text></view>
+        <view class="info-row"><text class="info-label">签到方式</text><text class="info-value">{{r.checkinMethodText}}</text></view>
+        <view class="info-row"><text class="info-label">暂离次数</text><text class="info-value">{{r.tempLeaveCount}} / {{r.maxTempLeaveCount}}</text></view>
+        <view wx:if="{{r.status === 'TEMPORARY_LEAVE'}}" class="info-row"><text class="info-label">暂离恢复截止</text><text class="info-value warn-text">{{r.leaveDeadlineText}}</text></view>
+        <view wx:if="{{r.endedAt}}" class="info-row"><text class="info-label">结束时间</text><text class="info-value">{{r.endedText}}</text></view>
+        <view wx:if="{{r.endReason}}" class="info-row"><text class="info-label">结束原因</text><text class="info-value">{{r.endReason}}</text></view>
+        <view wx:if="{{r.creditDeducted > 0}}" class="info-row"><text class="info-label">信用扣分</text><text class="info-value danger-text">−{{r.creditDeducted}} 分</text></view>
+      </view>
+
+      <view wx:if="{{r.status === 'NO_SHOW' || r.latestReview}}" class="info-card review-box">
+        <view class="info-title">离线扫码 · 一次人工复核</view>
+        <view wx:if="{{!r.latestReview && r.status === 'NO_SHOW'}}">
+          <view class="review-help">若您在断网时已经成功扫描本座位二维码，可以申请唯一一次人工复核。管理员会核对设备扫码时间、服务器收到时间、座位和原因。</view>
+          <textarea class="review-input" placeholder="请说明当时断网、无法联网的情况" maxlength="1000" value="{{reviewReason}}" bindinput="onReviewInput"></textarea>
+          <view wx:if="{{reviewScanTime}}" class="evidence-line">设备记录扫码时间：{{reviewScanTime}}</view>
+          <view wx:else class="evidence-line warn-text">未找到离线扫码记录，仍可提交原因，由管理员判断。</view>
+          <button class="btn btn-primary btn-block" disabled="{{busy}}" bindtap="applyReview">提交复核申请（仅一次）</button>
+        </view>
+        <view wx:if="{{r.latestReview}}">
+          <view class="info-row"><text class="info-label">复核状态</text><text class="info-value"><text class="review-state">{{r.latestReviewText}}</text></text></view>
+          <view class="info-row"><text class="info-label">申请原因</text><text class="info-value">{{r.latestReview.reason}}</text></view>
+          <view wx:if="{{r.latestReview.adminNote}}" class="info-row"><text class="info-label">审核备注</text><text class="info-value">{{r.latestReview.adminNote}}</text></view>
+        </view>
+      </view>
+
+      <view wx:if="{{r.scanViews.length}}" class="info-card">
+        <view class="info-title">离线扫码提交记录</view>
+        <view wx:for="{{r.scanViews}}" wx:key="id" class="scan-record">
+          <view class="scan-top"><text>{{item.resultText}}</text><text class="scan-time">{{item.scannedText}}</text></view>
+          <view class="scan-msg">{{item.message}}</view>
+          <view class="scan-server">服务器收到：{{item.receivedText}}</view>
+        </view>
+      </view>
+
+      <button class="btn btn-ghost btn-block footer-btn" bindtap="goReservations">返回我的预约</button>
+    </view>
+  </block>
+</view>

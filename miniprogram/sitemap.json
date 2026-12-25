@@ -1,0 +1,4 @@
+{
+  "desc": "座位管家学生端本地演示",
+  "rules": [{ "action": "allow", "page": "*" }]
+}

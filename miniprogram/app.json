@@ -1,0 +1,21 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/seats/seats",
+    "pages/reservations/reservations",
+    "pages/reservation/reservation",
+    "pages/credit/credit",
+    "pages/messages/messages",
+    "pages/profile/profile"
+  ],
+  "window": {
+    "navigationBarTitleText": "座位管家",
+    "navigationBarBackgroundColor": "#234E45",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F5EFE3",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

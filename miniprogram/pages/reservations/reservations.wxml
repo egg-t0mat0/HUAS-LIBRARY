@@ -1,0 +1,46 @@
+<view class="page page-with-nav">
+  <view class="sub-hero">
+    <view class="sub-kicker">MY RESERVATIONS</view>
+    <view class="sub-title">我的预约</view>
+    <view class="sub-sub">{{user.name}} · 待签到、使用中与已结束的记录都在这里</view>
+    <view class="sub-metrics">
+      <view class="sub-metric"><b>{{activeCount}}</b><text>进行中的预约</text></view>
+      <view class="sub-metric"><b>{{historyCount}}</b><text>历史记录</text></view>
+      <view class="sub-metric"><b>{{(user.creditScore >= 60) ? '正常' : '受限'}}</b><text>信用 {{user.creditScore}} 分</text></view>
+    </view>
+  </view>
+
+  <view class="page-body">
+    <view wx:if="{{offlineCount > 0}}" class="offline-banner">
+      <text class="offline-icon">⇅</text>
+      <view class="offline-text"><b>{{offlineCount}} 条离线扫码待补交</b><text>联网后进入本页会自动补交</text></view>
+    </view>
+
+    <view class="res-tabs">
+      <view class="res-tab {{tab === 'all' ? 'active' : ''}}" data-tab="all" bindtap="setTab">全部 {{all.length}}</view>
+      <view class="res-tab {{tab === 'active' ? 'active' : ''}}" data-tab="active" bindtap="setTab">进行中 {{activeCount}}</view>
+      <view class="res-tab {{tab === 'history' ? 'active' : ''}}" data-tab="history" bindtap="setTab">历史 {{historyCount}}</view>
+    </view>
+
+    <view wx:if="{{loading && !all.length}}" class="empty-state"><text class="empty-icon">◌</text><text>正在加载预约…</text></view>
+    <view wx:elif="{{!shown.length}}" class="empty-state">
+      <text class="empty-icon">◷</text>
+      <text>{{all.length ? '这个分类下还没有预约。' : '还没有预约。去找一个合适的座位吧。'}}</text>
+      <button wx:if="{{!all.length}}" class="btn btn-primary empty-btn" bindtap="goSeats">去找座</button>
+    </view>
+
+    <view wx:for="{{shown}}" wx:key="id" class="res-card" data-id="{{item.id}}" bindtap="goDetail">
+      <view class="res-card-top">
+        <view class="res-seat-wrap"><text class="res-seat">{{item.seatCode}}</text><text class="res-loc">{{item.areaName}} · {{item.floor}}F · {{item.seatType}}</text></view>
+        <view class="res-status status-{{item.statusClass}}">{{item.statusText}}</view>
+      </view>
+      <view class="res-time">{{item.timeText}}</view>
+      <view class="res-date">{{item.rangeText}}</view>
+      <view class="res-bottom">
+        <text class="res-tip">{{item.canCheckin ? '到签到时间了，点开去扫码签到' : item.canTempLeave ? '使用中 · 可暂离或结束' : item.canReturn ? '暂离中 · 请及时一键恢复' : item.statusTip}}</text>
+        <text class="res-arrow">查看 ›</text>
+      </view>
+    </view>
+  </view>
+  <bottom-nav active="reservations"></bottom-nav>
+</view>
