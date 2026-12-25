@@ -6,6 +6,13 @@
 
 界面已切换为：**学生端“纸本图书馆”**（米白纸张、墨绿、黄铜、衬线标题）+ **管理端“蓝白 SaaS”**（白底、灰蓝背景、钴蓝、深色侧栏），统一使用小圆角，整体更正式。最新真实运行截图见 [docs/figures/正式版](</D:/HUAS LIBRARY/docs/figures/正式版>)，完整说明见 [座位管家-正式版视觉风格说明.docx](</D:/HUAS LIBRARY/座位管家-正式版视觉风格说明.docx>)。此轮只改视觉，不改功能与数据。
 
+## 实验三交付
+
+- 实验报告：[实验报告-座位管家-实验三.docx](</D:/HUAS LIBRARY/实验报告-座位管家-实验三.docx>)
+- 设计图源文件：[docs/report3/diagrams](</D:/HUAS LIBRARY/docs/report3/diagrams>)，包括类图、提交预约活动图、扫码签到顺序图、核心与辅助 E-R 图，均为 `.drawio`，同时导出同名 PNG。
+- 数据库结构元数据：[docs/report3](</D:/HUAS LIBRARY/docs/report3>)，含从当前 MySQL 导出的字段、外键和唯一约束。
+- Git 提交记录：项目根目录为本地 `main` 分支仓库，提交顺序与说明见报告中的表2和图6。
+
 ## 现在怎么演示
 
 1. 后端已经在本机运行：`http://127.0.0.1:8080`（健康检查 `/api/health`）。

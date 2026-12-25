@@ -8,3 +8,4 @@ admin-web/dist/
 *.log
 *.zip
 _schema.sql
+__pycache__/
