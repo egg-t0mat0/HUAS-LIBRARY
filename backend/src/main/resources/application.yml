@@ -1,0 +1,45 @@
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: always
+
+spring:
+  application:
+    name: seat-guard
+  config:
+    import: optional:file:../.env.local[.properties],optional:file:.env.local[.properties]
+  datasource:
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:seat_guard}?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+    username: ${DB_USER:seat_app}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: Asia/Shanghai
+        format_sql: false
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  web:
+    resources:
+      static-locations: classpath:/static/
+
+app:
+  timezone: Asia/Shanghai
+  opening-start: "08:00"
+  opening-end: "22:00"
+  slot-minutes: 30
+  min-booking-minutes: 30
+  max-booking-minutes: 240
+  reminder-minutes: 10
+
+logging:
+  level:
+    root: INFO
+    org.hibernate.SQL: WARN
+    com.huas.seatguard: INFO
