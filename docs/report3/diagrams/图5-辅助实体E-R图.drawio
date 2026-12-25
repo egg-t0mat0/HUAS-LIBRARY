@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mxfile host="app.diagrams.net" modified="2026-12-25T08:30:00.000Z" agent="DSH" version="33.0.6" type="device">
+  <diagram id="diagram-图5-辅助实体E-R图" name="图5-辅助实体E-R图">
+    <mxGraphModel dx="1200" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1200" pageHeight="800" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c10" value="&lt;b&gt;USERS&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;horizontal=1;startSize=32;rounded=0;collapsible=0;fillColor=#234E45;swimlaneFillColor=#FCF9F1;strokeColor=#7F7058;fontColor=#FFFFFF;fontStyle=1;fontFamily=Microsoft YaHei;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="20" y="40" width="200" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" value="&lt;div style=&quot;line-height:1.35;&quot;&gt;id (PK)&lt;br&gt;role&lt;br&gt;credit_score&lt;br&gt;appeal_reviewer&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#2F3B33;overflow=visible;whiteSpace=wrap;" vertex="1" parent="c10" connectable="0">
+          <mxGeometry x="0" y="32" width="200" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" value="&lt;b&gt;SEATS&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;horizontal=1;startSize=32;rounded=0;collapsible=0;fillColor=#234E45;swimlaneFillColor=#FCF9F1;strokeColor=#7F7058;fontColor=#FFFFFF;fontStyle=1;fontFamily=Microsoft YaHei;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="250" y="40" width="200" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" value="&lt;div style=&quot;line-height:1.35;&quot;&gt;id (PK)&lt;br&gt;area_id (FK)&lt;br&gt;seat_code (UK)&lt;br&gt;maintenance&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#2F3B33;overflow=visible;whiteSpace=wrap;" vertex="1" parent="c12" connectable="0">
+          <mxGeometry x="0" y="32" width="200" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" value="&lt;b&gt;RESERVATIONS&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;horizontal=1;startSize=32;rounded=0;collapsible=0;fillColor=#234E45;swimlaneFillColor=#FCF9F1;strokeColor=#7F7058;fontColor=#FFFFFF;fontStyle=1;fontFamily=Microsoft YaHei;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="480" y="40" width="230" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" value="&lt;div style=&quot;line-height:1.35;&quot;&gt;id (PK)&lt;br&gt;user_id (FK)&lt;br&gt;seat_id (FK)&lt;br&gt;status&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#2F3B33;overflow=visible;whiteSpace=wrap;" vertex="1" parent="c14" connectable="0">
+          <mxGeometry x="0" y="32" width="230" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" value="&lt;b&gt;READING_AREAS&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;horizontal=1;startSize=32;rounded=0;collapsible=0;fillColor=#234E45;swimlaneFillColor=#FCF9F1;strokeColor=#7F7058;fontColor=#FFFFFF;fontStyle=1;fontFamily=Microsoft YaHei;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="740" y="40" width="180" height="111" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" value="&lt;div style=&quot;line-height:1.35;&quot;&gt;id (PK)&lt;br&gt;floor&lt;br&gt;name&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#2F3B33;overflow=visible;whiteSpace=wrap;" vertex="1" parent="c16" connectable="0">
+          <mxGeometry x="0" y="32" width="180" height="79" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" value="&lt;b&gt;ADMIN_ACTION_LOGS&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;horizontal=1;startSize=32;rounded=0;collapsible=0;fillColor=#234E45;swimlaneFillColor=#FCF9F1;strokeColor=#7F7058;fontColor=#FFFFFF;fontStyle=1;fontFamily=Microsoft YaHei;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="20" y="260" width="260" height="237" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" value="&lt;div style=&quot;line-height:1.35;&quot;&gt;id (PK)&lt;br&gt;admin_id (逻辑 FK)&lt;br&gt;admin_name&lt;br&gt;action&lt;br&gt;reservation_id (逻辑 FK)&lt;br&gt;seat_id (逻辑 FK)&lt;br&gt;seat_code&lt;br&gt;reason / detail&lt;br&gt;created_at&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#2F3B33;overflow=visible;whiteSpace=wrap;" vertex="1" parent="c18" connectable="0">
+          <mxGeometry x="0" y="32" width="260" height="205" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" value="&lt;b&gt;OFFLINE_SCANS&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;horizontal=1;startSize=32;rounded=0;collapsible=0;fillColor=#234E45;swimlaneFillColor=#FCF9F1;strokeColor=#7F7058;fontColor=#FFFFFF;fontStyle=1;fontFamily=Microsoft YaHei;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="310" y="260" width="250" height="216" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" value="&lt;div style=&quot;line-height:1.35;&quot;&gt;id (PK)&lt;br&gt;reservation_id (逻辑 FK)&lt;br&gt;user_id (逻辑 FK)&lt;br&gt;seat_code&lt;br&gt;scanned_at&lt;br&gt;received_at&lt;br&gt;result / message&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#2F3B33;overflow=visible;whiteSpace=wrap;" vertex="1" parent="c20" connectable="0">
+          <mxGeometry x="0" y="32" width="250" height="184" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" value="&lt;b&gt;REVIEW_REQUESTS&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;horizontal=1;startSize=32;rounded=0;collapsible=0;fillColor=#234E45;swimlaneFillColor=#FCF9F1;strokeColor=#7F7058;fontColor=#FFFFFF;fontStyle=1;fontFamily=Microsoft YaHei;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="600" y="260" width="250" height="237" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" value="&lt;div style=&quot;line-height:1.35;&quot;&gt;id (PK)&lt;br&gt;reservation_id (FK, UK)&lt;br&gt;applicant_user_id (逻辑 FK)&lt;br&gt;status&lt;br&gt;scan_time&lt;br&gt;reason&lt;br&gt;admin_note&lt;br&gt;resolved_by (逻辑 FK)&lt;br&gt;resolved_at&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#2F3B33;overflow=visible;whiteSpace=wrap;" vertex="1" parent="c22" connectable="0">
+          <mxGeometry x="0" y="32" width="250" height="205" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" value="&lt;b&gt;HOT_PERIODS&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;horizontal=1;startSize=32;rounded=0;collapsible=0;fillColor=#234E45;swimlaneFillColor=#FCF9F1;strokeColor=#7F7058;fontColor=#FFFFFF;fontStyle=1;fontFamily=Microsoft YaHei;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="880" y="260" width="230" height="216" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" value="&lt;div style=&quot;line-height:1.35;&quot;&gt;id (PK)&lt;br&gt;area_id (FK)&lt;br&gt;name&lt;br&gt;start_time / end_time&lt;br&gt;days_of_week&lt;br&gt;seat_type&lt;br&gt;enabled&lt;br&gt;created_at&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#2F3B33;overflow=visible;whiteSpace=wrap;" vertex="1" parent="c24" connectable="0">
+          <mxGeometry x="0" y="32" width="230" height="184" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" value="&lt;b&gt;SYSTEM_CONFIG&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;horizontal=1;startSize=32;rounded=0;collapsible=0;fillColor=#234E45;swimlaneFillColor=#FCF9F1;strokeColor=#7F7058;fontColor=#FFFFFF;fontStyle=1;fontFamily=Microsoft YaHei;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="880" y="520" width="230" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" value="&lt;div style=&quot;line-height:1.35;&quot;&gt;config_key (PK)&lt;br&gt;config_value&lt;br&gt;description&lt;br&gt;updated_at&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#2F3B33;overflow=visible;whiteSpace=wrap;" vertex="1" parent="c26" connectable="0">
+          <mxGeometry x="0" y="32" width="230" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#4A6257;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=13;fontColor=#3E4B43;labelBackgroundColor=#FFFFFF;exitX=0.35;exitY=1;entryX=0.3;entryY=0;" edge="1" parent="1" source="c16" target="c24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" value="1:0..1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#4A6257;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=13;fontColor=#3E4B43;labelBackgroundColor=#FFFFFF;exitX=0.3;exitY=1;entryX=0.25;entryY=0;" edge="1" parent="1" source="c14" target="c22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=none;endArrow=none;dashed=1;strokeColor=#778B80;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=13;fontColor=#3E4B43;labelBackgroundColor=#FFFFFF;exitX=0.15;exitY=1;entryX=0.4;entryY=0;" edge="1" parent="1" source="c14" target="c20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=none;endArrow=none;dashed=1;strokeColor=#778B80;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=13;fontColor=#3E4B43;labelBackgroundColor=#FFFFFF;exitX=0.85;exitY=1;entryX=0.15;entryY=0;" edge="1" parent="1" source="c10" target="c22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=none;endArrow=none;dashed=1;strokeColor=#778B80;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=13;fontColor=#3E4B43;labelBackgroundColor=#FFFFFF;exitX=0.2;exitY=1;entryX=0.15;entryY=0;" edge="1" parent="1" source="c10" target="c20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c33" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=none;endArrow=none;dashed=1;strokeColor=#778B80;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=13;fontColor=#3E4B43;labelBackgroundColor=#FFFFFF;exitX=0.35;exitY=1;entryX=0.35;entryY=0;" edge="1" parent="1" source="c10" target="c18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c34" value="N:1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=none;endArrow=none;dashed=1;strokeColor=#778B80;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=13;fontColor=#3E4B43;labelBackgroundColor=#FFFFFF;exitX=0.7;exitY=0;entryX=0.3;entryY=1;" edge="1" parent="1" source="c18" target="c12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c35" value="N:1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=none;endArrow=none;dashed=1;strokeColor=#778B80;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=13;fontColor=#3E4B43;labelBackgroundColor=#FFFFFF;exitX=0.95;exitY=0;entryX=0.1;entryY=1;" edge="1" parent="1" source="c18" target="c14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c36" value="&lt;b&gt;读图说明：&lt;/b&gt;实线为物理外键，虚线为逻辑外键；未标注连线均为父端 1 : 子端 N，标注 N:1 的为子端对父端的可选引用，1:0..1 的复核与预约受唯一约束。SYSTEM_CONFIG 为独立键值参数表，无外键。" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8F4EC;strokeColor=#BDB29C;dashed=1;align=left;verticalAlign=middle;spacingLeft=10;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#2F3B33;" vertex="1" parent="1" connectable="0">
+          <mxGeometry x="20" y="500" width="800" height="60" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

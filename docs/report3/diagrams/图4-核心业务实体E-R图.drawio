@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mxfile host="app.diagrams.net" modified="2026-12-25T08:30:00.000Z" agent="DSH" version="33.0.6" type="device">
+  <diagram id="diagram-图4-核心业务实体E-R图" name="图4-核心业务实体E-R图">
+    <mxGraphModel dx="1200" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1200" pageHeight="800" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c10" value="&lt;b&gt;USERS&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;horizontal=1;startSize=32;rounded=0;collapsible=0;fillColor=#234E45;swimlaneFillColor=#FCF9F1;strokeColor=#7F7058;fontColor=#FFFFFF;fontStyle=1;fontFamily=Microsoft YaHei;fontSize=17;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="20" y="50" width="250" height="195" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" value="&lt;div style=&quot;line-height:1.35;&quot;&gt;id (PK)&lt;br&gt;username (UK)&lt;br&gt;name&lt;br&gt;role&lt;br&gt;credit_score&lt;br&gt;appeal_reviewer&lt;br&gt;created_at&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#2F3B33;overflow=visible;whiteSpace=wrap;" vertex="1" parent="c10" connectable="0">
+          <mxGeometry x="0" y="32" width="250" height="163" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" value="&lt;b&gt;RESERVATIONS&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;horizontal=1;startSize=32;rounded=0;collapsible=0;fillColor=#234E45;swimlaneFillColor=#FCF9F1;strokeColor=#7F7058;fontColor=#FFFFFF;fontStyle=1;fontFamily=Microsoft YaHei;fontSize=17;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="320" y="50" width="290" height="237" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" value="&lt;div style=&quot;line-height:1.35;&quot;&gt;id (PK)&lt;br&gt;user_id (FK)&lt;br&gt;seat_id (FK)&lt;br&gt;status&lt;br&gt;start_time&lt;br&gt;end_time&lt;br&gt;checkin_due_at&lt;br&gt;checkin_at&lt;br&gt;ended_at&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#2F3B33;overflow=visible;whiteSpace=wrap;" vertex="1" parent="c12" connectable="0">
+          <mxGeometry x="0" y="32" width="290" height="205" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" value="&lt;b&gt;SEATS&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;horizontal=1;startSize=32;rounded=0;collapsible=0;fillColor=#234E45;swimlaneFillColor=#FCF9F1;strokeColor=#7F7058;fontColor=#FFFFFF;fontStyle=1;fontFamily=Microsoft YaHei;fontSize=17;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="660" y="50" width="210" height="153" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" value="&lt;div style=&quot;line-height:1.35;&quot;&gt;id (PK)&lt;br&gt;area_id (FK)&lt;br&gt;seat_code (UK)&lt;br&gt;seat_type&lt;br&gt;maintenance&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#2F3B33;overflow=visible;whiteSpace=wrap;" vertex="1" parent="c14" connectable="0">
+          <mxGeometry x="0" y="32" width="210" height="121" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" value="&lt;b&gt;READING_AREAS&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;horizontal=1;startSize=32;rounded=0;collapsible=0;fillColor=#234E45;swimlaneFillColor=#FCF9F1;strokeColor=#7F7058;fontColor=#FFFFFF;fontStyle=1;fontFamily=Microsoft YaHei;fontSize=17;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="920" y="50" width="190" height="111" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" value="&lt;div style=&quot;line-height:1.35;&quot;&gt;id (PK)&lt;br&gt;floor&lt;br&gt;name&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#2F3B33;overflow=visible;whiteSpace=wrap;" vertex="1" parent="c16" connectable="0">
+          <mxGeometry x="0" y="32" width="190" height="79" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" value="&lt;b&gt;CREDIT_RECORDS&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;horizontal=1;startSize=32;rounded=0;collapsible=0;fillColor=#234E45;swimlaneFillColor=#FCF9F1;strokeColor=#7F7058;fontColor=#FFFFFF;fontStyle=1;fontFamily=Microsoft YaHei;fontSize=17;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="20" y="390" width="250" height="195" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" value="&lt;div style=&quot;line-height:1.35;&quot;&gt;id (PK)&lt;br&gt;user_id (逻辑 FK)&lt;br&gt;reservation_id (逻辑 FK)&lt;br&gt;delta&lt;br&gt;balance_after&lt;br&gt;reason&lt;br&gt;created_at&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#2F3B33;overflow=visible;whiteSpace=wrap;" vertex="1" parent="c18" connectable="0">
+          <mxGeometry x="0" y="32" width="250" height="163" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" value="&lt;b&gt;CREDIT_APPEALS&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;horizontal=1;startSize=32;rounded=0;collapsible=0;fillColor=#234E45;swimlaneFillColor=#FCF9F1;strokeColor=#7F7058;fontColor=#FFFFFF;fontStyle=1;fontFamily=Microsoft YaHei;fontSize=17;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="320" y="390" width="260" height="195" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" value="&lt;div style=&quot;line-height:1.35;&quot;&gt;id (PK)&lt;br&gt;user_id (逻辑 FK)&lt;br&gt;credit_record_id (FK, UK)&lt;br&gt;status&lt;br&gt;restored_points&lt;br&gt;admin_note&lt;br&gt;resolved_by (逻辑 FK)&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#2F3B33;overflow=visible;whiteSpace=wrap;" vertex="1" parent="c20" connectable="0">
+          <mxGeometry x="0" y="32" width="260" height="163" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" value="&lt;b&gt;NOTIFICATIONS&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;horizontal=1;startSize=32;rounded=0;collapsible=0;fillColor=#234E45;swimlaneFillColor=#FCF9F1;strokeColor=#7F7058;fontColor=#FFFFFF;fontStyle=1;fontFamily=Microsoft YaHei;fontSize=17;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="650" y="390" width="240" height="174" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" value="&lt;div style=&quot;line-height:1.35;&quot;&gt;id (PK)&lt;br&gt;user_id (逻辑 FK)&lt;br&gt;type&lt;br&gt;reservation_id (逻辑 FK)&lt;br&gt;read_at&lt;br&gt;created_at&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#2F3B33;overflow=visible;whiteSpace=wrap;" vertex="1" parent="c22" connectable="0">
+          <mxGeometry x="0" y="32" width="240" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" value="&lt;b&gt;ANNOUNCEMENTS&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;horizontal=1;startSize=32;rounded=0;collapsible=0;fillColor=#234E45;swimlaneFillColor=#FCF9F1;strokeColor=#7F7058;fontColor=#FFFFFF;fontStyle=1;fontFamily=Microsoft YaHei;fontSize=17;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="930" y="390" width="230" height="174" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" value="&lt;div style=&quot;line-height:1.35;&quot;&gt;id (PK)&lt;br&gt;title&lt;br&gt;content&lt;br&gt;published&lt;br&gt;created_by_name&lt;br&gt;created_at&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;spacing=6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#2F3B33;overflow=visible;whiteSpace=wrap;" vertex="1" parent="c24" connectable="0">
+          <mxGeometry x="0" y="32" width="230" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#4A6257;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=13;fontColor=#3E4B43;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.35;entryX=0;entryY=0.35;" edge="1" parent="1" source="c10" target="c12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" value="N:1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#4A6257;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=13;fontColor=#3E4B43;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.35;entryX=0;entryY=0.35;" edge="1" parent="1" source="c12" target="c14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" value="N:1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#4A6257;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=13;fontColor=#3E4B43;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.35;entryX=0;entryY=0.35;" edge="1" parent="1" source="c14" target="c16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=none;endArrow=none;dashed=1;strokeColor=#778B80;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=13;fontColor=#3E4B43;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="c10" target="c18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" value="1:0..1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#4A6257;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=13;fontColor=#3E4B43;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.35;entryX=0;entryY=0.35;" edge="1" parent="1" source="c18" target="c20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=none;endArrow=none;dashed=1;strokeColor=#778B80;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=13;fontColor=#3E4B43;labelBackgroundColor=#FFFFFF;exitX=0.15;exitY=1;entryX=0.85;entryY=0;" edge="1" parent="1" source="c12" target="c18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=none;endArrow=none;dashed=1;strokeColor=#778B80;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=13;fontColor=#3E4B43;labelBackgroundColor=#FFFFFF;exitX=0.8;exitY=1;entryX=0.25;entryY=0;" edge="1" parent="1" source="c10" target="c20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c33" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=none;endArrow=none;dashed=1;strokeColor=#778B80;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=13;fontColor=#3E4B43;labelBackgroundColor=#FFFFFF;exitX=0.65;exitY=1;entryX=0.3;entryY=0;" edge="1" parent="1" source="c12" target="c22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c34" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=none;endArrow=none;dashed=1;strokeColor=#778B80;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=13;fontColor=#3E4B43;labelBackgroundColor=#FFFFFF;exitX=0.15;exitY=1;entryX=0.15;entryY=0;" edge="1" parent="1" source="c10" target="c22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c35" value="&lt;b&gt;读图说明：&lt;/b&gt;实线为依据数据库 FOREIGN KEY 的物理关联，虚线为应用层校验的逻辑关联；未标注连线均为父端 1 : 子端 N；标注 x:y 时表示父端:子端基数。ANNOUNCEMENTS 的 created_by_name 仅保存发布人姓名，不是外键。" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8F4EC;strokeColor=#BDB29C;dashed=1;align=left;verticalAlign=middle;spacingLeft=10;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#2F3B33;" vertex="1" parent="1" connectable="0">
+          <mxGeometry x="20" y="615" width="1110" height="60" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
